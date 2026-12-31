@@ -1,6 +1,6 @@
 {
-  "name": "PhonicsPal – Learn to Read",
-  "description": "See It. Hear It. Say It. Read It. A digital phonics teaching assistant and interactive reading platform for primary-school teachers and students in Classes 1–5.",
+  "name": "Winkey Words – Every Word Opens a World.",
+  "description": "Every Word Opens a World. An interactive phonics and reading platform for young readers and primary-school teachers at https://winkeywords.com.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

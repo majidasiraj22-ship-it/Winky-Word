@@ -142,7 +142,7 @@ export const PhonicsLessonsView: React.FC<PhonicsLessonsViewProps> = ({
           <div className="space-y-2 max-w-2xl">
             <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#3979E8]">
               <Map className="w-4 h-4" aria-hidden="true" />
-              Winky Words Adventure Map · 20 Learning Stations
+              Winkey Words Adventure Map · 20 Learning Stations
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
               Follow Winky&apos;s Phonics Journey!
@@ -445,7 +445,7 @@ export const PhonicsLessonsView: React.FC<PhonicsLessonsViewProps> = ({
             <Languages className="w-4 h-4" aria-hidden="true" />
             <span>Urdu Teacher Note (اردو رہنمائی)</span>
           </div>
-          <div dir="rtl" lang="ur" className="text-right space-y-0.5">
+          <div dir="rtl" lang="ur" className="urdu-text text-right space-y-0.5">
             <p className="text-sm font-bold text-[#3B0764]">{urduGuide.titleUr}</p>
             <p className="text-sm text-[#4C1D95] leading-relaxed">{urduGuide.noteUr}</p>
           </div>

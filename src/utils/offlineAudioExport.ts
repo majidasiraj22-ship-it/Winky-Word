@@ -9,22 +9,22 @@ export interface OfflineAudioClipMeta {
 }
 
 export const OFFLINE_PHONEME_CLIPS: OfflineAudioClipMeta[] = [
-  { key: 'm', label: 'M (/m/ Moon)', phoneme: '/m/', fileName: 'winky-words-m.wav' },
-  { key: 's', label: 'S (/s/ Sun)', phoneme: '/s/', fileName: 'winky-words-s.wav' },
-  { key: 'f', label: 'F (/f/ Fish)', phoneme: '/f/', fileName: 'winky-words-f.wav' },
-  { key: 'a', label: 'A (/a/ Apple)', phoneme: '/a/', fileName: 'winky-words-a.wav' },
-  { key: 'p', label: 'P (/p/ Pen)', phoneme: '/p/', fileName: 'winky-words-p.wav' },
-  { key: 't', label: 'T (/t/ Tap)', phoneme: '/t/', fileName: 'winky-words-t.wav' },
-  { key: 'c', label: 'C (/k/ Cat)', phoneme: '/k/', fileName: 'winky-words-c.wav' },
-  { key: 'i', label: 'I (/i/ Igloo)', phoneme: '/i/', fileName: 'winky-words-i.wav' },
-  { key: 'n', label: 'N (/n/ Net)', phoneme: '/n/', fileName: 'winky-words-n.wav' },
-  { key: 'd', label: 'D (/d/ Dog)', phoneme: '/d/', fileName: 'winky-words-d.wav' },
-  { key: 'e', label: 'E (/e/ Egg)', phoneme: '/e/', fileName: 'winky-words-e.wav' },
-  { key: 'o', label: 'O (/o/ Octopus)', phoneme: '/o/', fileName: 'winky-words-o.wav' },
-  { key: 'u', label: 'U (/u/ Umbrella)', phoneme: '/u/', fileName: 'winky-words-u.wav' },
-  { key: 'sh', label: 'SH (/sh/ Ship)', phoneme: '/sh/', fileName: 'winky-words-sh.wav' },
-  { key: 'ch', label: 'CH (/ch/ Chip)', phoneme: '/ch/', fileName: 'winky-words-ch.wav' },
-  { key: 'th', label: 'TH (/th/ Thumb)', phoneme: '/th/', fileName: 'winky-words-th.wav' },
+  { key: 'm', label: 'M (/m/ Moon)', phoneme: '/m/', fileName: 'winkey-words-m.wav' },
+  { key: 's', label: 'S (/s/ Sun)', phoneme: '/s/', fileName: 'winkey-words-s.wav' },
+  { key: 'f', label: 'F (/f/ Fish)', phoneme: '/f/', fileName: 'winkey-words-f.wav' },
+  { key: 'a', label: 'A (/a/ Apple)', phoneme: '/a/', fileName: 'winkey-words-a.wav' },
+  { key: 'p', label: 'P (/p/ Pen)', phoneme: '/p/', fileName: 'winkey-words-p.wav' },
+  { key: 't', label: 'T (/t/ Tap)', phoneme: '/t/', fileName: 'winkey-words-t.wav' },
+  { key: 'c', label: 'C (/k/ Cat)', phoneme: '/k/', fileName: 'winkey-words-c.wav' },
+  { key: 'i', label: 'I (/i/ Igloo)', phoneme: '/i/', fileName: 'winkey-words-i.wav' },
+  { key: 'n', label: 'N (/n/ Net)', phoneme: '/n/', fileName: 'winkey-words-n.wav' },
+  { key: 'd', label: 'D (/d/ Dog)', phoneme: '/d/', fileName: 'winkey-words-d.wav' },
+  { key: 'e', label: 'E (/e/ Egg)', phoneme: '/e/', fileName: 'winkey-words-e.wav' },
+  { key: 'o', label: 'O (/o/ Octopus)', phoneme: '/o/', fileName: 'winkey-words-o.wav' },
+  { key: 'u', label: 'U (/u/ Umbrella)', phoneme: '/u/', fileName: 'winkey-words-u.wav' },
+  { key: 'sh', label: 'SH (/sh/ Ship)', phoneme: '/sh/', fileName: 'winkey-words-sh.wav' },
+  { key: 'ch', label: 'CH (/ch/ Chip)', phoneme: '/ch/', fileName: 'winkey-words-ch.wav' },
+  { key: 'th', label: 'TH (/th/ Thumb)', phoneme: '/th/', fileName: 'winkey-words-th.wav' },
 ];
 
 function encodeWavFromBuffer(audioBuffer: AudioBuffer): Blob {

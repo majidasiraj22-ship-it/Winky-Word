@@ -43,7 +43,7 @@ import {
   subscribeAudioStatus,
 } from '../../utils/phonicsAudio';
 
-const QA_STORAGE_KEY = 'winky_words_audio_qa_v1';
+const QA_STORAGE_KEY = 'winkey_words_audio_qa_v1';
 
 type QaChecklistState = Record<string, Partial<Record<AudioChecklistCriterionId, boolean>>>;
 
@@ -252,7 +252,7 @@ export const TeacherAudioControlPanel: React.FC<TeacherAudioControlPanelProps> =
               Teacher Audio Control Panel &amp; Pronunciation Quality Checklist
             </h2>
             <p className="text-sm text-[#475569] leading-relaxed">
-              Winky Words prioritises real human recordings in <code className="text-xs bg-[#F1F5F9] px-1.5 py-0.5 rounded">/public/audio/</code> (or teacher uploads below) first. Where a human recording has not been supplied yet, natural spoken <strong>AI Teacher Voice</strong> phonics clips (clearly labelled, never claimed as human) articulate each pure phoneme without schwa distortion and cache offline automatically.
+              Winkey Words prioritises real human recordings in <code className="text-xs bg-[#F1F5F9] px-1.5 py-0.5 rounded">/public/audio/</code> (or teacher uploads below) first. Where a human recording has not been supplied yet, natural spoken <strong>AI Teacher Voice</strong> phonics clips (clearly labelled, never claimed as human) articulate each pure phoneme without schwa distortion and cache offline automatically.
             </p>
           </div>
 

@@ -25,7 +25,7 @@ import { SoundLibraryView } from './components/SoundLibraryView';
 import { StudentProgressView } from './components/StudentProgressView';
 import { TeacherHubTab, TeacherHubView } from './components/teacher/TeacherHubView';
 import { TeacherResourcesView } from './components/TeacherResourcesView';
-import { WinkyWordsLogo } from './components/ui/WinkyWordsLogo';
+import { WinkeyWordsLogo } from './components/ui/WinkeyWordsLogo';
 import { EnglishAccent } from './data/audioCatalog';
 import {
   AssessmentAttempt,
@@ -55,6 +55,7 @@ import {
   resetProgressStorage,
   saveProgress,
 } from './utils/progressStore';
+import { extractWeakPhonemeKeys } from './utils/recommendations';
 
 export default function App() {
   const [section, setSection] = useState<AppSection>('dashboard');
@@ -439,7 +440,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `winky-words-classroom-backup-${nowIso.slice(0, 10)}.json`;
+    a.download = `winkey-words-classroom-backup-${nowIso.slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -490,9 +491,9 @@ export default function App() {
             type="button"
             onClick={() => handleNavigate('dashboard')}
             className="cursor-pointer whitespace-nowrap shrink-0 flex items-center"
-            aria-label="Winky Words Home"
+            aria-label="Winkey Words Home"
           >
-            <WinkyWordsLogo tone={mode} />
+            <WinkeyWordsLogo tone={mode} />
           </button>
 
           {/* Zone 2: 5 Concise Single-Line Nav Links */}
@@ -773,6 +774,13 @@ export default function App() {
             soundsListened={progress.soundsListened}
             onSoundHeard={handleSoundHeard}
             openPresentationNonce={openPresentationNonce}
+            activeStudent={activeStudentObj}
+            studentAssessments={classroom.assessments}
+            weakPhonemeKeys={
+              activeStudentObj
+                ? extractWeakPhonemeKeys(activeStudentObj, classroom.assessments)
+                : []
+            }
           />
         )}
 
@@ -862,7 +870,15 @@ export default function App() {
       <footer className="bg-white border-t border-[#E2E8F0] py-6 pb-24 md:pb-6 print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#64748B]">
           <p className="font-semibold text-[#475569]">
-            Winky Words · Every Word Opens a World.
+            Winkey Words · Every Word Opens a World. ·{' '}
+            <a
+              href="https://winkeywords.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0F766E] hover:underline"
+            >
+              winkeywords.com
+            </a>
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <button

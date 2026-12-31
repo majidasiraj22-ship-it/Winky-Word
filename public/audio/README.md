@@ -1,8 +1,8 @@
-# Winky Words Authentic Human Audio Library
+# Winkey Words Authentic Human Audio Library
 
 Place real, human-recorded English phonics audio files (`.mp3`, `.wav`, `.ogg`, or `.m4a`) inside this `/public/audio/` directory using the folder structure below.
 
-> **Important:** Never place robotic/synthetic files here or mark synthesized audio as human-recorded. Winky Words checks each path cleanly at runtime: when a genuine recording is present here (or uploaded by a teacher in the Teacher Audio Control Panel), Winky Words plays the real human voice directly and displays **Human Recording Active**. Where a file has not been recorded yet, Winky Words honestly reports **Missing Recording** in the Teacher Audio Studio and uses a clearly labelled temporary acoustic/voice fallback.
+> **Important:** Never place robotic/synthetic files here or mark synthesized audio as human-recorded. Winkey Words checks each path cleanly at runtime: when a genuine recording is present here (or uploaded by a teacher in the Teacher Audio Control Panel), Winkey Words plays the real human voice directly and displays **Human Recording Active**. Where a file has not been recorded yet, Winkey Words honestly reports **Missing Recording** in the Teacher Audio Studio and uses a clearly labelled temporary acoustic/voice fallback.
 
 ## Folder Structure
 
@@ -28,7 +28,7 @@ To maintain 100% consistent British English (`en-GB`) or American English (`en-U
 - `/public/audio/en-GB/<category>/<file>.mp3`
 - `/public/audio/en-US/<category>/<file>.mp3`
 
-Winky Words checks the selected accent subfolder first (e.g. `/audio/en-GB/vowels/short-o.mp3`) and falls back to the shared folder (`/audio/vowels/short-o.mp3`).
+Winkey Words checks the selected accent subfolder first (e.g. `/audio/en-GB/vowels/short-o.mp3`) and falls back to the shared folder (`/audio/vowels/short-o.mp3`).
 
 ## Recording Guidelines for Phonics Teachers & Voice Artists
 

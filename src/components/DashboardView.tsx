@@ -127,7 +127,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           onLaunch: () => onNavigate('games'),
         };
 
-  // 6 Vibrant Illustrated Learning Module Cards in the Winky Words Palette
+  // 6 Vibrant Illustrated Learning Module Cards in the Winkey Words Palette
   const learningCards: Array<{
     title: string;
     subtitle: string;
@@ -348,15 +348,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <Sparkles className="w-4 h-4 text-[#F0B429]" aria-hidden="true" />
                 <span>
                   {mode === 'teacher'
-                    ? 'Winky Words Educator Studio · Every Word Opens a World.'
+                    ? 'Winkey Words Educator Studio · Every Word Opens a World.'
                     : 'Every Word Opens a World.'}
                 </span>
               </p>
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-[#0F172A] leading-[1.08] text-balance">
                 {mode === 'teacher'
-                  ? 'Welcome to Winky Words for Teachers'
-                  : 'Welcome to Winky Words!'}
+                  ? 'Welcome to Winkey Words for Teachers'
+                  : 'Welcome to Winkey Words!'}
               </h1>
 
               <p className="text-base sm:text-lg font-medium text-[#334155] leading-relaxed max-w-xl">
@@ -413,10 +413,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               audioSpeed={progress.audioSpeed}
               message={
                 mode === 'teacher'
-                  ? 'Hello, Teacher! Your 20-stage Winky Words curriculum & student reports are ready.'
+                  ? 'Hello, Teacher! Your 20-stage Winkey Words curriculum & student reports are ready.'
                   : 'Hi friend! I am Winky! Tap me for a cheer, or try today’s Daily Challenge below!'
               }
-              subMessage="Winky · Winky Words Reading Companion"
+              subMessage="Winky · Winkey Words Reading Companion"
             />
 
             {/* Daily Learning Challenge Card */}
@@ -628,7 +628,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 You have collected {totalStars} Stars &amp; {badgesUnlocked} Badges!
               </h2>
               <p className="text-sm text-[#475569] mt-0.5">
-                Complete lessons, story quizzes, and games to fill your Winky Words badge collection.
+                Complete lessons, story quizzes, and games to fill your Winkey Words badge collection.
               </p>
             </div>
           </div>

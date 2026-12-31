@@ -48,13 +48,13 @@ export const PhonicsMascot: React.FC<PhonicsMascotProps> = ({
         type="button"
         onClick={handleMascotTap}
         title="Tap Winky to hear encouragement"
-        aria-label="Tap Winky the Winky Words mascot for voice encouragement"
+        aria-label="Tap Winky the Winkey Words mascot for voice encouragement"
         className={`relative shrink-0 rounded-full border-4 border-white shadow-md overflow-hidden bg-[#FFF9E6] hover:scale-105 transition-transform duration-200 cursor-pointer group ${avatarSizeClass}`}
       >
         {!imgError ? (
           <img
             src={WINKY_MASCOT_IMAGE}
-            alt="Winky, the cheerful Winky Words reading companion giving a friendly wink"
+            alt="Winky, the cheerful Winkey Words reading companion giving a friendly wink"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             className="w-full h-full object-cover"

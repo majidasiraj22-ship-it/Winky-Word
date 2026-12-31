@@ -126,3 +126,30 @@
     animation: none !important;
   }
 }
+
+/* Multilingual RTL support for Urdu teacher notes and printable sheets */
+.urdu-text {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Noto Sans Arabic', system-ui, sans-serif;
+  line-height: 1.9;
+  text-align: right;
+}
+
+/* A4 print & worksheet helpers */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

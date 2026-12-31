@@ -14,9 +14,11 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
-import { SOUND_LIBRARY_ITEMS } from '../data/phonicsData';
-import { FlashcardItem, PHASE2_FLASHCARDS } from '../data/phase2PhonicsData';
+import { buildSoundButtons, getUnifiedFlashcards, UnifiedFlashcard } from '../data/phonics';
+import { AssessmentAttempt, StudentRecord } from '../utils/classroomStore';
+import { enqueueAudioQueue } from '../utils/audioLibraryStore';
 import { AudioSpeed, playBlendingSequence, playPhoneme, speakWord } from '../utils/phonicsAudio';
+import { buildReviewDeckCards } from '../utils/recommendations';
 import { LearningMode } from './DashboardView';
 import { DualPhonicsAudioControls } from './DualPhonicsAudioControls';
 import { PhonicsIllustration } from './PhonicsIllustration';
@@ -28,10 +30,14 @@ interface SoundLibraryViewProps {
   soundsListened: string[];
   onSoundHeard: (cardId: string) => void;
   openPresentationNonce?: number;
+  activeStudent?: StudentRecord | null;
+  studentAssessments?: AssessmentAttempt[];
+  weakPhonemeKeys?: string[];
 }
 
 type FlashcardFilter =
   | 'all'
+  | 'review'
   | 'letter'
   | 'blend'
   | 'digraph'
@@ -56,13 +62,17 @@ export const SoundLibraryView: React.FC<SoundLibraryViewProps> = ({
   soundsListened,
   onSoundHeard,
   openPresentationNonce = 0,
+  activeStudent = null,
+  studentAssessments = [],
+  weakPhonemeKeys = [],
 }) => {
   const [viewTab, setViewTab] = useState<'alphabet-wall' | 'flashcards'>('alphabet-wall');
   const [filter, setFilter] = useState<FlashcardFilter>('all');
-  const [selectedModalCard, setSelectedModalCard] = useState<FlashcardItem | null>(null);
+  const [selectedModalCard, setSelectedModalCard] = useState<UnifiedFlashcard | null>(null);
   const [presentationIndex, setPresentationIndex] = useState<number | null>(null);
   const [showPicture, setShowPicture] = useState(true);
   const [showWords, setShowWords] = useState(true);
+  const [isPlayingQueue, setIsPlayingQueue] = useState(false);
 
   useEffect(() => {
     if (openPresentationNonce > 0) {
@@ -73,29 +83,18 @@ export const SoundLibraryView: React.FC<SoundLibraryViewProps> = ({
     }
   }, [openPresentationNonce]);
 
-  const letterFlashcards: FlashcardItem[] = SOUND_LIBRARY_ITEMS.map((item) => ({
-    id: item.id,
-    category: 'letter' as const,
-    categoryLabel: item.isStage1Starter
-      ? 'Stage 1 Letter'
-      : item.category === 'vowel'
-      ? 'Short Vowel'
-      : 'Consonant',
-    pattern: `${item.uppercase} ${item.lowercase}`,
-    phoneme: item.phoneme,
-    phonemeKey: item.phonemeKey,
-    exampleWord: item.exampleWord,
-    illustrationKey: item.illustrationKey,
-    moreWords: item.practiceWords,
-    blendParts: [item.phonemeKey],
-    note: mode === 'teacher' ? item.teacherExplanation : item.mouthTip,
-  }));
-
-  const allFlashcards: FlashcardItem[] = [...letterFlashcards, ...PHASE2_FLASHCARDS];
-
-  const filteredCards = allFlashcards.filter((card) =>
-    filter === 'all' ? true : card.category === filter
+  const allFlashcards: UnifiedFlashcard[] = getUnifiedFlashcards(mode);
+  const letterFlashcards: UnifiedFlashcard[] = allFlashcards.filter((c) => c.category === 'letter');
+  const reviewDeckCards: UnifiedFlashcard[] = buildReviewDeckCards(
+    activeStudent,
+    studentAssessments,
+    allFlashcards
   );
+
+  const filteredCards =
+    filter === 'review'
+      ? reviewDeckCards
+      : allFlashcards.filter((card) => (filter === 'all' ? true : card.category === filter));
 
   // Keyboard navigation in full-screen presentation mode & detail modal
   useEffect(() => {
@@ -131,7 +130,7 @@ export const SoundLibraryView: React.FC<SoundLibraryViewProps> = ({
       <section className="rounded-[2rem] border-2 border-[#3979E8]/35 bg-gradient-to-r from-[#EDF4FE] via-[#E6FAF7] to-[#FFF4F2] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
         <div className="space-y-2 max-w-2xl">
           <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#3979E8]">
-            Winky Words Sound Library &amp; Alphabet Wall · {allFlashcards.length} Cards
+            Winkey Words Sound Library &amp; Alphabet Wall · {allFlashcards.length} Cards
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
             Explore Every Letter &amp; Sound
@@ -187,6 +186,55 @@ export const SoundLibraryView: React.FC<SoundLibraryViewProps> = ({
           </button>
         </div>
       </section>
+
+      {/* Assessment-driven Review Deck Banner */}
+      {activeStudent && reviewDeckCards.length > 0 && (
+        <section className="rounded-3xl border-2 border-[#FF806F]/55 bg-[#FFF5F3] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
+              Auto Review Deck · {activeStudent.name} ({reviewDeckCards.length} cards)
+            </p>
+            <p className="text-sm text-[#334155]">
+              Surfaced from assessments: <strong className="text-[#0F172A]">{weakPhonemeKeys.slice(0, 6).join(', ')}</strong>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              disabled={isPlayingQueue}
+              onClick={() => {
+                setIsPlayingQueue(true);
+                enqueueAudioQueue(
+                  reviewDeckCards.slice(0, 6).map((card) => ({
+                    kind: 'phoneme' as const,
+                    value: card.phonemeKey,
+                    speed: audioSpeed,
+                    pauseAfterMs: 320,
+                  })),
+                  {
+                    replace: true,
+                    onComplete: () => setIsPlayingQueue(false),
+                  }
+                );
+              }}
+              className="btn-tactile min-h-[40px] px-4 py-2 rounded-xl bg-[#FF806F] hover:bg-[#EA6957] disabled:opacity-60 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Play className="w-4 h-4" aria-hidden="true" />
+              <span>{isPlayingQueue ? 'Playing Queue...' : 'Play Weak Sounds'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setViewTab('flashcards');
+                setFilter('review');
+              }}
+              className="btn-tactile min-h-[40px] px-4 py-2 rounded-xl bg-white border border-[#FF806F] text-[#C2410C] text-xs sm:text-sm font-bold cursor-pointer"
+            >
+              Open Review Deck
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* VIEW A: INTERACTIVE ALPHABET WALL */}
       {viewTab === 'alphabet-wall' && (
@@ -278,6 +326,9 @@ export const SoundLibraryView: React.FC<SoundLibraryViewProps> = ({
             {(
               [
                 { id: 'all', label: `All (${allFlashcards.length})` },
+                ...(reviewDeckCards.length > 0
+                  ? [{ id: 'review' as const, label: `Needs Review (${reviewDeckCards.length})` }]
+                  : []),
                 { id: 'letter', label: 'Letters (26)' },
                 { id: 'silent-e', label: 'Silent E' },
                 { id: 'blend', label: 'Blends' },
@@ -441,6 +492,30 @@ export const SoundLibraryView: React.FC<SoundLibraryViewProps> = ({
                   <p className="text-xl font-extrabold text-[#7C3AED]">
                     {selectedModalCard.phoneme} · {selectedModalCard.exampleWord}
                   </p>
+                  <div className="flex flex-wrap items-end justify-center gap-2.5 pt-2">
+                    {buildSoundButtons(
+                      selectedModalCard.blendParts && selectedModalCard.blendParts.length > 0
+                        ? selectedModalCard.blendParts
+                        : [selectedModalCard.phonemeKey],
+                      selectedModalCard.pattern
+                    ).map((sb) => (
+                      <div key={sb.id} className="text-center min-w-[26px]">
+                        <span className="font-display text-sm font-extrabold text-[#0F172A] block leading-tight">
+                          {sb.grapheme}
+                        </span>
+                        <span
+                          className={
+                            sb.kind === 'split'
+                              ? 'block h-1.5 w-full border-b-2 border-dashed border-[#3979E8] mt-1'
+                              : sb.kind === 'bar'
+                              ? 'block h-1.5 w-full rounded-full bg-[#A995EF] mt-1'
+                              : 'block h-2 w-2 rounded-full bg-[#FF806F] mx-auto mt-1'
+                          }
+                          aria-hidden="true"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 {selectedModalCard.note && (

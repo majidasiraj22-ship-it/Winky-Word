@@ -494,7 +494,7 @@ export const LearningGamesView: React.FC<LearningGamesViewProps> = ({
         <section className="rounded-[2rem] border-2 border-[#FFD45C] bg-gradient-to-r from-[#FFF9E6] via-[#FFFDF2] to-[#E6FAF7] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9A6B04]">
-              Winky Words Games Arcade · 10 Interactive Phonics Games
+              Winkey Words Games Arcade · 10 Interactive Phonics Games
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
               Play Phonics Games with Winky!

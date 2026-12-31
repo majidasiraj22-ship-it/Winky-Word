@@ -104,7 +104,7 @@ export const TeacherHubView: React.FC<TeacherHubViewProps> = ({
       <div className="bg-white rounded-3xl border border-[#CBD5E1] p-6 sm:p-7 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 print:hidden">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-wider text-[#3979E8]">
-            Winky Words Teacher Classroom Hub · Local &amp; Offline Ready
+            Winkey Words Teacher Classroom Hub · Local &amp; Offline Ready
           </p>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">
             Teacher Dashboard, Assessments &amp; Reports
@@ -283,7 +283,7 @@ export const TeacherHubView: React.FC<TeacherHubViewProps> = ({
                 <div
                   dir="rtl"
                   lang="ur"
-                  className="rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] p-4 text-base text-[#3B0764] leading-loose text-right"
+                  className="urdu-text rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] p-4 text-base text-[#3B0764] leading-loose text-right"
                 >
                   {card.translations.ur}
                 </div>
@@ -299,7 +299,7 @@ export const TeacherHubView: React.FC<TeacherHubViewProps> = ({
               {Object.entries(TEACHER_UI_BILINGUAL).map(([key, val]) => (
                 <div key={key} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2">
                   <p className="text-sm font-semibold text-[#0F172A]">{val.en}</p>
-                  <p dir="rtl" lang="ur" className="text-sm text-[#4C1D95] text-right leading-relaxed">
+                  <p dir="rtl" lang="ur" className="urdu-text text-sm text-[#4C1D95] text-right leading-relaxed">
                     {val.ur}
                   </p>
                 </div>

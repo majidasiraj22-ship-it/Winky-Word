@@ -1,4 +1,4 @@
-// Authentic Human-Recording-First + Natural AI Phonics Teacher Voice Audio Engine for Winky Words
+// Authentic Human-Recording-First + Natural AI Phonics Teacher Voice Audio Engine for Winkey Words
 // Priority 1: Real human-recorded audio files in /audio/ (or teacher-uploaded recordings in Cache API) -> "human-recording"
 // Priority 2: Natural AI Phonics Teacher Voice from /api/tts/phonics (cached in Cache API for instant offline replay) -> "ai-teacher-voice"
 // Priority 3: Offline warm acoustic phoneme / OS speech fallback -> "acoustic-fallback" / "speech-fallback"
@@ -38,8 +38,8 @@ export interface AudioPlaybackReport {
   label: string;
 }
 
-export const HUMAN_AUDIO_CACHE_NAME = 'winky-words-human-audio-v1';
-export const AI_TTS_CACHE_NAME = 'winky-words-ai-tts-v3';
+export const HUMAN_AUDIO_CACHE_NAME = 'winkey-words-human-audio-v1';
+export const AI_TTS_CACHE_NAME = 'winkey-words-ai-tts-v3';
 
 let sharedAudioCtx: AudioContext | null = null;
 let activeSequenceId = 0;
@@ -383,7 +383,7 @@ function getAiCacheUrl(kind: TtsKind, accent: EnglishAccent, key: string): strin
       ? key.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1)
       : key.trim().toLowerCase();
   return toAbsoluteCacheRequest(
-    `/__winky_ai_tts__/${kind}/${accent}/${encodeURIComponent(normalized)}`
+    `/__winkey_ai_tts__/${kind}/${accent}/${encodeURIComponent(normalized)}`
   );
 }
 
@@ -1592,7 +1592,96 @@ function pickPreferredEnglishVoice(accent: EnglishAccent): SpeechSynthesisVoice 
   );
 }
 
+export interface AudioQueueItem {
+  kind: 'phoneme' | 'word' | 'letter-name' | 'sentence';
+  value: string;
+  speed?: AudioSpeed;
+  accent?: EnglishAccent;
+  pauseAfterMs?: number;
+  onItemStart?: (index: number, item: AudioQueueItem) => void;
+  onMissingFallback?: (item: AudioQueueItem, usedSource: AudioPlaybackSource) => void;
+}
+
+const playbackQueue: AudioQueueItem[] = [];
+let queueDraining = false;
+let queueGeneration = 0;
+
+export function getAudioQueueLength(): number {
+  return playbackQueue.length;
+}
+
+export function clearAudioQueue(): void {
+  playbackQueue.length = 0;
+  queueGeneration += 1;
+  queueDraining = false;
+}
+
+export function enqueueAudioQueue(
+  items: AudioQueueItem[],
+  options: { replace?: boolean; onComplete?: () => void } = {}
+): void {
+  if (options.replace) {
+    stopAllAudio();
+  }
+  if (!items.length) {
+    options.onComplete?.();
+    return;
+  }
+  playbackQueue.push(...items);
+  if (queueDraining) return;
+
+  queueDraining = true;
+  const gen = ++queueGeneration;
+
+  (async () => {
+    let idx = 0;
+    try {
+      while (playbackQueue.length > 0 && gen === queueGeneration) {
+        const next = playbackQueue.shift()!;
+        next.onItemStart?.(idx, next);
+        const speed = next.speed ?? 'normal';
+        const accent = next.accent ?? activeAccent;
+
+        if (next.kind === 'phoneme') {
+          const used = await playPhoneme(next.value, speed, accent);
+          if (used === 'acoustic-fallback' || used === 'speech-fallback') {
+            next.onMissingFallback?.(next, used);
+          }
+        } else if (next.kind === 'letter-name') {
+          const used = await playLetterName(next.value, speed, accent);
+          if (used === 'speech-fallback') {
+            next.onMissingFallback?.(next, used);
+          }
+        } else if (next.kind === 'word') {
+          await speakWord(next.value, speed, accent);
+          if (lastPlaybackReport.source === 'speech-fallback') {
+            next.onMissingFallback?.(next, 'speech-fallback');
+          }
+        } else {
+          await speakText(next.value, speed, accent);
+          if (lastPlaybackReport.source === 'speech-fallback') {
+            next.onMissingFallback?.(next, 'speech-fallback');
+          }
+        }
+
+        if (gen !== queueGeneration) break;
+        const pauseMs = next.pauseAfterMs ?? 120;
+        if (pauseMs > 0 && playbackQueue.length > 0) {
+          await waitMs(pauseMs);
+        }
+        idx += 1;
+      }
+    } finally {
+      if (gen === queueGeneration) {
+        queueDraining = false;
+        options.onComplete?.();
+      }
+    }
+  })();
+}
+
 export function stopAllAudio(): void {
+  clearAudioQueue();
   activeSequenceId += 1;
   activePlayRequestId += 1;
   stopActiveHtmlAudio();

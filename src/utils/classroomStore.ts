@@ -1,3 +1,5 @@
+import { generateStudentRecommendations } from './recommendations';
+
 export type MasteryStatus = 'Not Started' | 'Learning' | 'Practising' | 'Mastered';
 
 export type AssessmentDomain =
@@ -339,110 +341,11 @@ export function buildStudentReport(
   const segStatus = domainStatuses.segmenting;
 
   // Automatic Practice Recommendations based on assessment + practice evidence
-  const recommendations: RecommendationItem[] = [];
-
-  const letterSound = domainStatuses['letter-sound'];
-  const phonemeId = domainStatuses['phoneme-id'];
-  const oralBlend = domainStatuses['oral-blending'];
-  const wordBlend = domainStatuses['word-blending'];
-  const segmenting = domainStatuses.segmenting;
-  const spelling = domainStatuses.spelling;
-  const digraphs = domainStatuses.digraphs;
-  const vowelPatterns = domainStatuses['vowel-patterns'];
-  const sentenceRead = domainStatuses['sentence-reading'];
-  const comprehension = domainStatuses.comprehension;
-
-  if (
-    letterSound.status === 'Learning' ||
-    phonemeId.status === 'Learning' ||
-    soundsRequiringPractice.length >= 2 ||
-    (letterSound.status === 'Not Started' && student.completedLessons.length < 5)
-  ) {
-    recommendations.push({
-      id: 'rec-letter-sounds',
-      title: 'Practise Letter Flashcards & Listen and Identify',
-      reason:
-        soundsRequiringPractice.length > 0
-          ? `Needs extra sound practice on: ${soundsRequiringPractice.slice(0, 5).join(', ')}.`
-          : 'Strengthen single-letter phoneme recognition before rapid blending.',
-      actionLabel: 'Open Stage 1 & Sound Flashcards',
-      targetSection: 'sound-library',
-      priority: 'high',
-    });
-  }
-
-  if (
-    (letterSound.status === 'Practising' || letterSound.status === 'Mastered') &&
-    (oralBlend.status === 'Learning' ||
-      wordBlend.status === 'Learning' ||
-      oralBlend.status === 'Not Started')
-  ) {
-    recommendations.push({
-      id: 'rec-blending',
-      title: 'Practise Oral Blending & CVC Word Building',
-      reason: 'Knows letter sounds well; next step is sliding individual sounds together smoothly.',
-      actionLabel: 'Open Stage 2 Oral Blending',
-      targetSection: 'lessons',
-      targetStage: 2,
-      priority: 'high',
-    });
-  }
-
-  if (
-    spelling.status === 'Learning' ||
-    segmenting.status === 'Learning' ||
-    (spelling.evidenceCount > 0 && spelling.avgAccuracy < 75)
-  ) {
-    recommendations.push({
-      id: 'rec-spelling-segmenting',
-      title: 'Use Elkonin Sound Boxes & Missing Letter Game',
-      reason: 'Spelling improves quickly when pupils count and map each sound into separate boxes.',
-      actionLabel: 'Open Stage 4 Sound Boxes',
-      targetSection: 'lessons',
-      targetStage: 4,
-      priority: 'high',
-    });
-  }
-
-  if (digraphs.status === 'Learning' || vowelPatterns.status === 'Learning') {
-    recommendations.push({
-      id: 'rec-patterns',
-      title: 'Review Digraphs, Silent E & Vowel Team Patterns',
-      reason: 'Distinguish two-letter teams (sh, ch, th, ai, ee, oa) with colour-highlighted examples.',
-      actionLabel: 'Open Stage 9 Digraphs',
-      targetSection: 'lessons',
-      targetStage: digraphs.status === 'Learning' ? 9 : 13,
-      priority: 'medium',
-    });
-  }
-
-  if (
-    sentenceRead.status === 'Learning' ||
-    comprehension.status === 'Learning' ||
-    (sentenceRead.evidenceCount > 0 && sentenceRead.avgAccuracy < 75)
-  ) {
-    recommendations.push({
-      id: 'rec-reading',
-      title: 'Practise Decodable Passages with Supported Rereading',
-      reason: 'Use word-by-word highlighting playback first, then reread independently and answer checks.',
-      actionLabel: 'Open Reading Library',
-      targetSection: 'reading',
-      priority: 'high',
-    });
-  }
-
-  if (recommendations.length === 0) {
-    const nextStage = Math.min(20, Math.max(1, (student.stagesCompleted[student.stagesCompleted.length - 1] ?? 0) + 1));
-    recommendations.push({
-      id: 'rec-next-stage',
-      title: `Continue to Stage ${nextStage} & Play Reading Games`,
-      reason: 'Steady progress across assessed skills — ready for the next structured phonics stage.',
-      actionLabel: `Open Stage ${nextStage}`,
-      targetSection: 'lessons',
-      targetStage: nextStage,
-      priority: 'steady',
-    });
-  }
+  const recommendations = generateStudentRecommendations(
+    student,
+    domainStatuses,
+    soundsRequiringPractice
+  );
 
   const hasLowDomain = Object.values(domainStatuses).some(
     (d) => d.evidenceCount > 0 && (d.status === 'Learning' || d.avgAccuracy < 65)
@@ -504,12 +407,12 @@ export function createSampleDemoData(): ClassroomState {
         classId: class1Id,
         createdAt: earlier,
         readingLevel: 'Stage 1–5 Foundations',
-        completedLessons: ['m', 's', 'f', 'a', 'p', 't', 'c', 'i', 'n', 'd'],
+        completedLessons: ['letter-m', 'letter-s', 'letter-f', 'letter-a', 'letter-p', 'letter-t', 'letter-c', 'letter-i', 'letter-n', 'letter-d'],
         stagesCompleted: [1, 2, 3, 4],
         soundsMastered: ['/m/', '/s/', '/f/', '/a/', '/p/', '/t/'],
         soundsNeedsPractice: [],
         wordsReadCorrectly: ['MAT', 'SAT', 'PIN', 'SUN', 'CAT', 'MAP'],
-        passagesCompleted: ['p1-cat-mat', 'p2-sun-map'],
+        passagesCompleted: ['story-cat-mat', 'story-sun-dog'],
         starsEarned: 14,
         practiceByDomain: {
           'letter-sound': { sessions: 2, correctItems: ['/m/', '/s/', '/a/', '/t/'], struggledItems: [] },
@@ -522,7 +425,7 @@ export function createSampleDemoData(): ClassroomState {
         classId: class1Id,
         createdAt: earlier,
         readingLevel: 'Stage 1–5 Foundations',
-        completedLessons: ['m', 's', 'f', 'a'],
+        completedLessons: ['letter-m', 'letter-s', 'letter-f', 'letter-a'],
         stagesCompleted: [1],
         soundsMastered: ['/m/', '/s/', '/a/'],
         soundsNeedsPractice: ['/f/', '/d/', '/i/'],
@@ -539,12 +442,12 @@ export function createSampleDemoData(): ClassroomState {
         classId: class2Id,
         createdAt: earlier,
         readingLevel: 'Stage 6–12 Intermediate',
-        completedLessons: ['m', 's', 'f', 'a', 'p', 't', 'c', 'i', 'n', 'd'],
+        completedLessons: ['letter-m', 'letter-s', 'letter-f', 'letter-a', 'letter-p', 'letter-t', 'letter-c', 'letter-i', 'letter-n', 'letter-d'],
         stagesCompleted: [1, 2, 3, 4, 5, 6, 7, 9],
         soundsMastered: ['/m/', '/s/', '/a/', 'sh', 'ch'],
         soundsNeedsPractice: ['oa'],
         wordsReadCorrectly: ['KITE', 'CAPE', 'SHIP', 'FROG', 'CHAT'],
-        passagesCompleted: ['p1-cat-mat', 'p2-sun-map', 'p4-kite-lake', 'p5-ship-frog'],
+        passagesCompleted: ['story-cat-mat', 'story-sun-dog', 'story-kite-cape', 'story-frog-ship'],
         starsEarned: 22,
         practiceByDomain: {
           digraphs: { sessions: 2, correctItems: ['sh', 'ch', 'th'], struggledItems: [] },

@@ -1,12 +1,12 @@
 import React from 'react';
 
-interface WinkyWordsLogoProps {
+interface WinkeyWordsLogoProps {
   size?: 'sm' | 'md' | 'lg';
   showTagline?: boolean;
   tone?: 'student' | 'teacher';
 }
 
-export const WinkyWordsLogo: React.FC<WinkyWordsLogoProps> = ({
+export const WinkeyWordsLogo: React.FC<WinkeyWordsLogoProps> = ({
   size = 'md',
   showTagline = false,
   tone = 'student',
@@ -55,7 +55,7 @@ export const WinkyWordsLogo: React.FC<WinkyWordsLogoProps> = ({
 
       <span className="flex flex-col items-start leading-none">
         <span className={`font-display ${textSize} font-extrabold tracking-tight text-[#0F172A]`}>
-          <span className="text-[#3979E8]">Winky</span>{' '}
+          <span className="text-[#3979E8]">Winkey</span>{' '}
           <span className="text-[#20BFA9]">Words</span>
         </span>
         {showTagline && (

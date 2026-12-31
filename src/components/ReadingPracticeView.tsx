@@ -161,7 +161,7 @@ export const ReadingPracticeView: React.FC<ReadingPracticeViewProps> = ({
       <section className="rounded-[2rem] border-2 border-[#FF806F]/55 bg-gradient-to-r from-[#FFF3F1] via-[#FFF9E6] to-[#E6FAF7] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
         <div className="space-y-2 max-w-2xl">
           <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#C23F2D]">
-            Winky Words Reading Adventures · {READING_LIBRARY_PASSAGES.length} Digital Storybooks
+            Winkey Words Reading Adventures · {READING_LIBRARY_PASSAGES.length} Digital Storybooks
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
             Illustrated Storybook Library

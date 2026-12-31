@@ -19,6 +19,8 @@ import {
   RecommendationItem,
 } from '../../utils/classroomStore';
 import { downloadIndividualReportHtml } from '../../utils/offlineResources';
+import { exportAssessmentSummaryPdf } from '../../utils/pdfExport';
+import { extractWeakPhonemeKeys } from '../../utils/recommendations';
 import { AppSection } from '../DashboardView';
 
 interface StudentReportPanelProps {
@@ -70,6 +72,7 @@ export const StudentReportPanel: React.FC<StudentReportPanelProps> = ({
   }
 
   const report = buildStudentReport(student, classroom.assessments);
+  const weakPhonemes = extractWeakPhonemeKeys(student, classroom.assessments);
   const className =
     classroom.classes.find((c: ClassroomGroup) => c.id === student.classId)?.name ??
     'Assigned Class';
@@ -131,17 +134,26 @@ export const StudentReportPanel: React.FC<StudentReportPanelProps> = ({
 
           <button
             type="button"
+            onClick={() => exportAssessmentSummaryPdf(report, className, weakPhonemes)}
+            className="min-h-[42px] px-4 py-2 rounded-xl border border-[#A995EF] bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#5B44B8] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Printer className="w-4 h-4" aria-hidden="true" />
+            <span>Export Branded PDF</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => window.print()}
             className="min-h-[42px] px-4 py-2 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
-            <span>Print / Save PDF</span>
+            <span>Print Page</span>
           </button>
         </div>
       </div>
 
       {/* Printable A4 Report Card */}
-      <article className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-8 print:border-0 print:p-0">
+      <article className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-8 print:border-0 print:p-0 print-avoid-break">
         {/* Header Summary */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-6">
           <div className="flex items-start gap-4">
@@ -150,7 +162,7 @@ export const StudentReportPanel: React.FC<StudentReportPanelProps> = ({
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#20BFA9]">
-                Winky Words Individual Progress Report · {className}
+                Winkey Words Individual Progress Report · {className}
               </p>
               <h2 className="text-3xl font-bold text-[#0F172A] mt-1">{student.name}</h2>
               <p className="text-sm text-[#475569] mt-1">

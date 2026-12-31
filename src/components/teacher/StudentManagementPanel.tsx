@@ -126,10 +126,10 @@ export const StudentManagementPanel: React.FC<StudentManagementPanelProps> = ({
           onImportBackup(parsed);
           setImportStatus(`Restored ${parsed.students.length} student records safely.`);
         } else {
-          setImportStatus('Invalid backup file format. Please choose a Winky Words JSON backup.');
+          setImportStatus('Invalid backup file format. Please choose a Winkey Words JSON backup.');
         }
       } catch {
-        setImportStatus('Could not read that file. Make sure it is a valid Winky Words JSON backup.');
+        setImportStatus('Could not read that file. Make sure it is a valid Winkey Words JSON backup.');
       }
     };
     reader.readAsText(file);

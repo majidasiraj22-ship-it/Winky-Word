@@ -398,7 +398,7 @@ async function startServer() {
     const cached = getCachedWav(spec.cacheKey);
     if (cached) {
       res.setHeader('Content-Type', 'audio/wav');
-      res.setHeader('X-Winky-Audio-Cache', 'hit');
+      res.setHeader('X-Winkey-Audio-Cache', 'hit');
       res.send(cached);
       return;
     }
@@ -421,7 +421,7 @@ async function startServer() {
         const liveWav = await generateWavViaLiveApi(audioAi, 'phoneme', requestKey, accent);
         const wavBuffer = setCachedWav(spec.cacheKey, liveWav);
         res.setHeader('Content-Type', 'audio/wav');
-        res.setHeader('X-Winky-Audio-Cache', 'miss-live');
+        res.setHeader('X-Winkey-Audio-Cache', 'miss-live');
         res.send(wavBuffer);
         return;
       } catch (err) {
@@ -475,7 +475,7 @@ async function startServer() {
         if (base64Audio) {
           const wavBuffer = setCachedWav(spec.cacheKey, Buffer.from(base64Audio, 'base64'));
           res.setHeader('Content-Type', 'audio/wav');
-          res.setHeader('X-Winky-Audio-Cache', 'miss');
+          res.setHeader('X-Winkey-Audio-Cache', 'miss');
           res.send(wavBuffer);
           return;
         }
@@ -493,7 +493,7 @@ async function startServer() {
       const liveWav = await generateWavViaLiveApi(audioAi, requestKind, requestKey, accent);
       const wavBuffer = setCachedWav(spec.cacheKey, liveWav);
       res.setHeader('Content-Type', 'audio/wav');
-      res.setHeader('X-Winky-Audio-Cache', 'miss-live');
+      res.setHeader('X-Winkey-Audio-Cache', 'miss-live');
       res.send(wavBuffer);
     } catch (err) {
       const quotaInfo = isQuotaError(err);
@@ -520,11 +520,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Winky Words server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Winkey Words server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Winky Words server:', err);
+  console.error('Failed to start Winkey Words server:', err);
   process.exit(1);
 });

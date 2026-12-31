@@ -51,7 +51,7 @@ export interface OfflinePackMeta {
   cachePath: string;
 }
 
-export const OFFLINE_CACHE_NAME = 'winky-words-offline-resources-v1';
+export const OFFLINE_CACHE_NAME = 'winkey-words-offline-resources-v1';
 
 export const OFFLINE_PACKS: OfflinePackMeta[] = [
   {
@@ -61,7 +61,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'Cut-out A4 classroom flashcards with large print patterns, phoneme cues, example words, and mouth articulation tips.',
     itemCountLabel: `${SOUND_LIBRARY_ITEMS.length + PHASE2_FLASHCARDS.length} A4 Flashcards`,
-    fileName: 'winky-words-alphabet-flashcards-a4.html',
+    fileName: 'winkey-words-alphabet-flashcards-a4.html',
     cachePath: '/offline-packs/flashcards.html',
   },
   {
@@ -71,7 +71,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'Wall-ready A4 phonics sound reference charts covering Stage 1 pure sounds, short vowels, blends, digraphs, and multiple pronunciations.',
     itemCountLabel: '4 Printable Sound Charts',
-    fileName: 'winky-words-sound-charts-a4.html',
+    fileName: 'winkey-words-sound-charts-a4.html',
     cachePath: '/offline-packs/sound-charts.html',
   },
   {
@@ -81,7 +81,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'Guided A4 sound-joining practice strips from 3-sound CVC words up to beginning blends and Silent E contrasts.',
     itemCountLabel: '40+ Blending Exercises',
-    fileName: 'winky-words-blending-exercises-a4.html',
+    fileName: 'winkey-words-blending-exercises-a4.html',
     cachePath: '/offline-packs/blending-exercises.html',
   },
   {
@@ -91,7 +91,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'Print-friendly A4 Elkonin sound box worksheets for CVC words, digraphs (one box per sound), and 4-sound blends.',
     itemCountLabel: '24 Sound Box Items',
-    fileName: 'winky-words-segmenting-worksheets-a4.html',
+    fileName: 'winkey-words-segmenting-worksheets-a4.html',
     cachePath: '/offline-packs/segmenting-worksheets.html',
   },
   {
@@ -101,7 +101,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'Write-in student practice sheets for Stage 5 Short Vowels, Stage 6 Silent E transformations, Stage 16 Syllable Split, and Stages 17–18 Affixes.',
     itemCountLabel: '4 A4 Activity Worksheets',
-    fileName: 'winky-words-phonics-worksheets-a4.html',
+    fileName: 'winkey-words-phonics-worksheets-a4.html',
     cachePath: '/offline-packs/worksheets.html',
   },
   {
@@ -111,7 +111,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'Sequenced classroom word lists across all 20 phonics stages for dictation, board work, and small-group revision.',
     itemCountLabel: 'Stages 1–20 Word Banks',
-    fileName: 'winky-words-word-lists-a4.html',
+    fileName: 'winkey-words-word-lists-a4.html',
     cachePath: '/offline-packs/word-lists.html',
   },
   {
@@ -121,7 +121,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'A4 printable reading booklets covering Beginner, Intermediate, and Advanced passages with teacher answer keys.',
     itemCountLabel: `${READING_LIBRARY_PASSAGES.length} Stories + Questions`,
-    fileName: 'winky-words-reading-passages-a4.html',
+    fileName: 'winkey-words-reading-passages-a4.html',
     cachePath: '/offline-packs/reading-passages.html',
   },
   {
@@ -131,7 +131,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'A4 classroom assessment checklists with scoring boxes for letter sounds, blending, segmenting, spelling, digraphs, and reading comprehension.',
     itemCountLabel: '10-Domain Assessment Sheet',
-    fileName: 'winky-words-assessment-sheets-a4.html',
+    fileName: 'winkey-words-assessment-sheets-a4.html',
     cachePath: '/offline-packs/assessment-sheets.html',
   },
   {
@@ -141,7 +141,7 @@ export const OFFLINE_PACKS: OfflinePackMeta[] = [
     description:
       'Complete A4 teacher manual covering the 4-step routine, pure phoneme pronunciation, Stages 1–20 scripts, and Urdu classroom notes.',
     itemCountLabel: '20 Stage Lesson Plans',
-    fileName: 'winky-words-lesson-instructions-a4.html',
+    fileName: 'winkey-words-lesson-instructions-a4.html',
     cachePath: '/offline-packs/lesson-instructions.html',
   },
 ];
@@ -160,7 +160,7 @@ function wrapPrintableDocument(title: string, subtitle: string, bodyHtml: string
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(title)} – Winky Words A4 Printable</title>
+  <title>${escapeHtml(title)} – Winkey Words A4 Printable</title>
   <style>
     @page { size: A4; margin: 14mm; }
     * { box-sizing: border-box; }
@@ -189,14 +189,23 @@ function wrapPrintableDocument(title: string, subtitle: string, bodyHtml: string
     .check-box { width: 15px; height: 15px; border: 1.5px solid #0F172A; display: inline-block; vertical-align: middle; margin-right: 4px; }
     .name-line { display: flex; gap: 24px; margin: 10px 0 18px; font-size: 13px; font-weight: 600; }
     .print-tip { font-size: 11px; color: #64748B; text-align: right; }
-    @media print { body { padding: 0; } .no-print { display: none; } }
+    .palette-bar { display: grid; grid-template-columns: repeat(5, 1fr); height: 5px; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    @media print { body { padding: 0; } .no-print { display: none !important; } .print-avoid-break { break-inside: avoid; page-break-inside: avoid; } }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="palette-bar">
+      <div style="background:#3979E8"></div>
+      <div style="background:#20BFA9"></div>
+      <div style="background:#FFD45C"></div>
+      <div style="background:#FF806F"></div>
+      <div style="background:#A995EF"></div>
+    </div>
     <header>
       <div>
-        <div class="brand">Winky Words · Every Word Opens a World. · A4 Printable Resource</div>
+        <div class="brand">Winkey Words · Every Word Opens a World. · winkeywords.com · A4 Printable Resource</div>
         <h1>${escapeHtml(title)}</h1>
         <p class="subtitle">${escapeHtml(subtitle)}</p>
       </div>
@@ -563,7 +572,7 @@ export function downloadIndividualReportHtml(
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `winky-words-report-${safeName || 'student'}-a4.html`;
+  link.download = `winkey-words-report-${safeName || 'student'}-a4.html`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

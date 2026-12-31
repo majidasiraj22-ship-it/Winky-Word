@@ -20,7 +20,11 @@ import { PHASE2_STAGE_META } from '../data/phase2PhonicsData';
 import { BILINGUAL_CONCEPT_CARDS } from '../data/urduSupport';
 import { TeacherSupportLanguage } from '../utils/classroomStore';
 import {
-  cacheAllPhonemeWavClips,
+  getAudioLibrarySnapshot,
+  subscribeAudioLibrary,
+  syncOfflineWavCache,
+} from '../utils/audioLibraryStore';
+import {
   downloadPhonemeWav,
   OFFLINE_PHONEME_CLIPS,
 } from '../utils/offlineAudioExport';
@@ -35,8 +39,9 @@ import {
   removePackFromBrowserCache,
   savePackToBrowserCache,
 } from '../utils/offlineResources';
+import { exportPhonicsWorksheetPdf, exportWordListPdf } from '../utils/pdfExport';
 import { AudioSpeed, playPhoneme, speakWord } from '../utils/phonicsAudio';
-import { useOnlineStatus } from './PWAInstallControls';
+import { PWAInstallButton, useOnlineStatus } from './PWAInstallControls';
 
 interface TeacherResourcesViewProps {
   audioSpeed: AudioSpeed;
@@ -134,6 +139,15 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
     };
   }, [offlinePacksSaved]);
 
+  const [audioLibrary, setAudioLibrary] = useState(() => getAudioLibrarySnapshot());
+
+  useEffect(() => {
+    const unsubscribe = subscribeAudioLibrary(() => {
+      setAudioLibrary(getAudioLibrarySnapshot());
+    });
+    return unsubscribe;
+  }, []);
+
   const handleSaveOffline = async (packId: OfflinePackId) => {
     setBusyPackId(packId);
     const saved = await savePackToBrowserCache(packId);
@@ -162,7 +176,7 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
         onSaveOfflinePack(pack.id);
       }
     }
-    const clipsSaved = await cacheAllPhonemeWavClips(OFFLINE_CACHE_NAME);
+    const clipsSaved = await syncOfflineWavCache(OFFLINE_CACHE_NAME);
     setAudioCachedCount(clipsSaved);
     const updated = await getCachedPackIds();
     setCachedIds(updated);
@@ -171,7 +185,7 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
 
   const handleCacheAudioOnly = async () => {
     setBusyPackId('audio');
-    const clipsSaved = await cacheAllPhonemeWavClips(OFFLINE_CACHE_NAME);
+    const clipsSaved = await syncOfflineWavCache(OFFLINE_CACHE_NAME);
     setAudioCachedCount(clipsSaved);
     setBusyPackId(null);
   };
@@ -193,13 +207,13 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <p className="text-sm font-bold text-[#3979E8]">
-            Winky Words Printable Teacher Resources &amp; Offline Classroom Mode
+            Winkey Words Printable Teacher Resources &amp; Offline Classroom Mode
           </p>
           <h1 className="text-3xl font-bold text-[#0F172A] mt-1">
             A4 Worksheets, PDF Packs, Pure Audio &amp; Teaching Guide
           </h1>
           <p className="text-base text-[#475569] mt-1 max-w-2xl">
-            Print A4 classroom packs to PDF, save lessons and audio files for offline classroom days, or open the Winky Words Teacher Classroom Hub.
+            Print A4 classroom packs to PDF, save lessons and audio files for offline classroom days, or open the Winkey Words Teacher Classroom Hub.
           </p>
         </div>
 
@@ -232,6 +246,31 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
               <span>Audio Studio &amp; 44-Sound QA</span>
             </button>
           )}
+
+          <PWAInstallButton />
+
+          <button
+            type="button"
+            onClick={() =>
+              exportPhonicsWorksheetPdf({
+                stage: 1,
+                includeUrduNotes: supportLanguage === 'ur',
+              })
+            }
+            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFD45C] hover:bg-[#F5C542] text-[#0F172A] text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+          >
+            <FileText className="w-4 h-4" aria-hidden="true" />
+            <span>Stage 1 PDF</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => exportWordListPdf()}
+            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FF806F] hover:bg-[#EA6957] text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+          >
+            <Printer className="w-4 h-4" aria-hidden="true" />
+            <span>Word Lists PDF</span>
+          </button>
 
           <button
             type="button"
@@ -328,7 +367,7 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
               <div>
                 <p className="font-bold text-[#0F766E]">Works Offline Without Internet:</p>
                 <p className="text-[#475569] mt-1">
-                  All 20 phonics stages, 10 games, flashcards, illustrations, pure phoneme Web Audio &amp; WAV files, locally saved student rosters, assessments, and cached A4 packs.
+                  All 20 phonics stages, 10 games, flashcards, illustrations, {audioLibrary.humanReadyCount}/{audioLibrary.totalSlots} verified human audio files ({audioLibrary.aiCachedPhonemeCount}/{audioLibrary.totalPhonemes44} cached teacher voices), locally saved student rosters, assessments, and cached A4 packs.
                 </p>
               </div>
               <div>
@@ -494,7 +533,7 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
         <div className="space-y-8">
           <section className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-5">
             <h2 className="text-2xl font-bold text-[#0F172A]">
-              Winky Words 4-Step Lesson Routine: See It. Hear It. Say It. Read It.
+              Winkey Words 4-Step Lesson Routine: See It. Hear It. Say It. Read It.
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
@@ -539,7 +578,7 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
                 {BILINGUAL_CONCEPT_CARDS.slice(0, 4).map((c) => (
                   <div key={c.id} className="rounded-2xl bg-[#F5F3FF] border border-[#DDD6FE] p-4 space-y-2">
                     <p className="text-sm font-bold text-[#0F172A]">{c.topic}</p>
-                    <p dir="rtl" lang="ur" className="text-sm text-[#3B0764] text-right leading-relaxed">
+                    <p dir="rtl" lang="ur" className="urdu-text text-sm text-[#3B0764] text-right leading-relaxed">
                       {c.translations.ur}
                     </p>
                   </div>
@@ -556,7 +595,7 @@ export const TeacherResourcesView: React.FC<TeacherResourcesViewProps> = ({
                   Stage 1 Sound Reference: Pure Phonemes (No &ldquo;muh&rdquo; or &ldquo;suh&rdquo;)
                 </h2>
                 <p className="text-sm text-[#475569] mt-1">
-                  Tap any sound button below to test and model the crisp phoneme before class. Winky Words uses human recordings first when supplied, natural AI Teacher Voice phonemes cached for offline sessions, and acoustic synthesis if completely offline without cache.
+                  Tap any sound button below to test and model the crisp phoneme before class. Winkey Words uses human recordings first when supplied, natural AI Teacher Voice phonemes cached for offline sessions, and acoustic synthesis if completely offline without cache.
                 </p>
               </div>
               <a

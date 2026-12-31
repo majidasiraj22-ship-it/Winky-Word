@@ -1,0 +1,6 @@
+{
+  "name": "PhonicsPal – Learn to Read",
+  "description": "See It. Hear It. Say It. Read It. A digital phonics teaching assistant and interactive reading platform for primary-school teachers and students in Classes 1–5.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

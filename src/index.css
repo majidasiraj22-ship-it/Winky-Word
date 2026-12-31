@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --ww-blue: #3979E8;
+    --ww-teal: #20BFA9;
+    --ww-yellow: #FFD45C;
+    --ww-coral: #FF806F;
+    --ww-purple: #A995EF;
+    --ww-bg: #F8FAFC;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile playful button feel for children without losing clarity */
+.btn-tactile {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+}
+
+@keyframes gentle-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes star-pop {
+  0% {
+    transform: scale(0.5) rotate(-12deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.18) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sound-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(32, 191, 169, 0.45);
+  }
+  70% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(32, 191, 169, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(32, 191, 169, 0);
+  }
+}
+
+.animate-gentle-bounce {
+  animation: gentle-bounce 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 3.8s ease-in-out infinite;
+}
+
+.animate-tile-pop {
+  animation: tile-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-star-pop {
+  animation: star-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sound-pulse {
+  animation: sound-pulse 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-bounce,
+  .animate-float-slow,
+  .animate-tile-pop,
+  .animate-star-pop,
+  .animate-sound-pulse {
+    animation: none !important;
+  }
+}

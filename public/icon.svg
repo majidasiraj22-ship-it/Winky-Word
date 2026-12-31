@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ww-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3979E8"/>
+      <stop offset="55%" stop-color="#20BFA9"/>
+      <stop offset="100%" stop-color="#A995EF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#ww-bg)"/>
+  <!-- Floating sparkle star -->
+  <path d="M256 64 L272 108 L316 124 L272 140 L256 184 L240 140 L196 124 L240 108 Z" fill="#FFD45C"/>
+  <!-- Open storybook -->
+  <path d="M84 186 C84 166 101 150 122 153 C168 160 220 180 250 212 L250 388 C215 362 162 346 114 342 C97 341 84 326 84 309 Z" fill="#FFFFFF"/>
+  <path d="M428 186 C428 166 411 150 390 153 C344 160 292 180 262 212 L262 388 C297 362 350 346 398 342 C415 341 428 326 428 309 Z" fill="#FFFDF7"/>
+  <!-- Left bright eye & right playful wink -->
+  <circle cx="172" cy="248" r="22" fill="#3979E8"/>
+  <circle cx="179" cy="241" r="7" fill="#FFFFFF"/>
+  <path d="M312 254 C326 230 358 230 372 254" fill="none" stroke="#FF806F" stroke-width="22" stroke-linecap="round"/>
+  <!-- Book page accent lines -->
+  <path d="M132 300 L212 314 M380 300 L300 314" stroke="#20BFA9" stroke-width="14" stroke-linecap="round"/>
+</svg>
